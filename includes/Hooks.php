@@ -2,12 +2,17 @@
 
 namespace MediaWiki\Extension\Quiz;
 
+use MediaWiki\HookContainer\HookContainer;
 use MediaWiki\Parser\Hook\ParserFirstCallInitHook;
 use MediaWiki\Parser\Parser;
 
 class Hooks implements
 	ParserFirstCallInitHook
 {
+	public function __construct(
+		private readonly HookContainer $hookContainer,
+	) {
+	}
 
 	/**
 	 * Register the extension with the WikiText parser.
@@ -15,7 +20,7 @@ class Hooks implements
 	 * @param Parser $parser the wikitext parser
 	 */
 	public function onParserFirstCallInit( $parser ) {
-		$parser->setHook( 'quiz', self::renderQuiz( ... ) );
+		$parser->setHook( 'quiz', $this->renderQuiz( ... ) );
 	}
 
 	/**
@@ -27,9 +32,9 @@ class Hooks implements
 	 *
 	 * @return string An HTML quiz.
 	 */
-	private static function renderQuiz( $input, $argv, $parser ) {
+	private function renderQuiz( $input, $argv, $parser ) {
 		$parser->getOutput()->updateCacheExpiry( 0 );
-		$quiz = new Quiz( $argv, $parser );
+		$quiz = new Quiz( $argv, $parser, $this->hookContainer );
 		return $quiz->parseQuiz( $input );
 	}
 

@@ -37,7 +37,10 @@
 	},
 	"HookHandlers": {
 		"main": {
-			"class": "MediaWiki\\Extension\\Quiz\\Hooks"
+			"class": "MediaWiki\\Extension\\Quiz\\Hooks",
+			"services": [
+				"HookContainer"
+			]
 		}
 	},
 	"manifest_version": 2

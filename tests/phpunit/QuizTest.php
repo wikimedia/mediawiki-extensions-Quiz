@@ -20,7 +20,7 @@ class QuizTest extends QuizTestCase {
 	protected function setUp(): void {
 		parent::setUp();
 		$this->quiz = TestingAccessWrapper::newFromObject(
-			new Quiz( [], $this->parser )
+			new Quiz( [], $this->parser, $this->getServiceContainer()->getHookContainer() )
 		);
 	}
 

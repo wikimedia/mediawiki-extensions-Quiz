@@ -4,8 +4,8 @@ namespace MediaWiki\Extension\Quiz;
 
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Extension\Quiz\Hooks\HookRunner;
+use MediaWiki\HookContainer\HookContainer;
 use MediaWiki\Html\TemplateParser;
-use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\Parser;
 use MediaWiki\Request\WebRequest;
 use MediaWiki\Title\Title;
@@ -73,11 +73,11 @@ class Quiz {
 	/** @var string */
 	private $mIncludePattern;
 
-	/**
-	 * @param array $argv
-	 * @param Parser $parser
-	 */
-	public function __construct( $argv, Parser $parser ) {
+	public function __construct(
+		array $argv,
+		Parser $parser,
+		private readonly HookContainer $hookContainer,
+	) {
 		$this->mParser = $parser;
 		$this->mRequest = RequestContext::getMain()->getRequest();
 		// Allot a unique identifier to the quiz.
@@ -328,7 +328,7 @@ class Quiz {
 			$this->mParser,
 			$this->mRequest,
 		);
-		( new HookRunner( MediaWikiServices::getInstance()->getHookContainer() ) )
+		( new HookRunner( $this->hookContainer ) )
 			->onQuizQuestionCreated( $this, $question );
 
 		// gets the question text
