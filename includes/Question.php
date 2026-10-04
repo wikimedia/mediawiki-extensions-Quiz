@@ -112,7 +112,7 @@ class Question {
 		$parametersPattern = '`\n\|([^\|].*)\s*$`';
 		$input = preg_replace_callback(
 			$parametersPattern,
-			[ $this, 'parseParameters' ],
+			$this->parseParameters( ... ),
 			$input
 		);
 		$splitHeaderPattern = '`\n\|\|`';
@@ -134,8 +134,9 @@ class Question {
 	 *
 	 * @param array $matches elements matching $parametersPattern
 	 * 						$matches[0] are the potential question parameters.
+	 * @return string
 	 */
-	private function parseParameters( $matches ) {
+	private function parseParameters( array $matches ): string {
 		$typePattern = '`t[yi]p[eo]?="(.*?)"`';
 		if ( preg_match( $typePattern, $matches[1], $type ) ) {
 			// List of all object type code and the correspondant question type.
@@ -157,6 +158,7 @@ class Question {
 		) {
 			$this->mCoef = (int)$coef[1];
 		}
+		return '';
 	}
 
 	/**
@@ -473,7 +475,7 @@ class Question {
 				$text = $this->mParser->recursiveTagParse( $raw );
 				$text = preg_replace_callback(
 					self::TEXT_FIELD_PATTERN,
-					[ $this, 'parseTextField' ],
+					$this->parseTextField( ... ),
 					$text
 				);
 				$text = '<td class="input">' . $text . '</td>';

@@ -15,7 +15,7 @@ class Hooks implements
 	 * @param Parser $parser the wikitext parser
 	 */
 	public function onParserFirstCallInit( $parser ) {
-		$parser->setHook( 'quiz', [ self::class, 'renderQuiz' ] );
+		$parser->setHook( 'quiz', self::renderQuiz( ... ) );
 	}
 
 	/**
@@ -27,7 +27,7 @@ class Hooks implements
 	 *
 	 * @return string An HTML quiz.
 	 */
-	public static function renderQuiz( $input, $argv, $parser ) {
+	private static function renderQuiz( $input, $argv, $parser ) {
 		$parser->getOutput()->updateCacheExpiry( 0 );
 		$quiz = new Quiz( $argv, $parser );
 		return $quiz->parseQuiz( $input );

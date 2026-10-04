@@ -236,7 +236,7 @@ class Quiz {
 	private function parseIncludes( $input ) {
 		return preg_replace_callback(
 			$this->mIncludePattern,
-			[ $this, 'parseInclude' ],
+			$this->parseInclude( ... ),
 			$input
 		);
 	}
