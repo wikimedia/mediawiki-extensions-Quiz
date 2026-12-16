@@ -34,7 +34,8 @@
 	 * @param {jQuery} $area The quiz area to shuffle.
 	 */
 	function shuffle( $area ) {
-		var l, x, m, i, $div = $area.children(),
+		let l, x, m, i;
+		const $div = $area.children(),
 			questions = [];
 
 		$div.each( function () {
@@ -79,18 +80,18 @@
 	 *  passed by the `wikipage.content` hook
 	 */
 	function prepareQuiz( $content ) {
-		var $input = $content.find( 'div.quiz input' );
+		const $input = $content.find( 'div.quiz input' );
 		// Add the possibility of unchecking radio buttons
-		$input.filter( ':radio' ).dblclick( function () {
+		$input.filter( ':radio' ).on( 'dblclick', function () {
 			this.checked = false;
 		} );
 		// Display the shuffle buttons
-		$input.filter( '.shuffle' ).click( function () {
+		$input.filter( '.shuffle' ).on( 'click', function () {
 			shuffle( $( this.form ).find( 'div.quizQuestions' ) );
 			shuffleNumbering( $( this.form ).find( 'div.quizQuestions' ) );
 		} );
 		// Display the reset button
-		$input.filter( '.reset' ).click( function () {
+		$input.filter( '.reset' ).on( 'click', function () {
 			this.form.quizId.value = '';
 			this.form.submit();
 		} );
@@ -98,23 +99,23 @@
 		// TODO: Is it still necessary? (IE<10 has no JS at all)
 		if ( document.body.style.maxHeight === undefined ) {
 			$input.filter( '.numbers, .words' ).parent()
-				.click( function () {
+				.on( 'click', function () {
 					$( this ).parent().children( ':first' ).css( {
 						display: 'inline',
 						position: 'absolute',
 						marginTop: '1.7em'
 					} );
 				} )
-				.mouseout( function () {
+				.on( 'mouseout', function () {
 					$( this ).parent().children( ':first' ).css( 'display', 'inline' );
 				} );
 		}
-		$input.filter( '.numbers, .words' ).keydown( function () {
+		$input.filter( '.numbers, .words' ).on( 'keydown', function () {
 			if ( this.form.shuffleButton ) {
 				this.form.shuffleButton.disabled = true;
 			}
 		} );
-		$input.filter( '.check' ).click( function () {
+		$input.filter( '.check' ).on( 'click', function () {
 			if ( this.form.shuffleButton ) {
 				this.form.shuffleButton.disabled = true;
 			}
@@ -123,7 +124,7 @@
 		// without the edit data.
 		// This should be done after full page load as #editform may be outside $content.
 		// TODO: Use AJAX for quiz correction so that it can be corrected also while editing
-		$( function () {
+		$( () => {
 			if ( $( '#editform' ).length ) {
 				$input.filter( ':submit' ).prop( 'disabled', true );
 			}
@@ -131,4 +132,4 @@
 	}
 
 	mw.hook( 'wikipage.content' ).add( prepareQuiz );
-}( mediaWiki, jQuery ) );
+}( mw, $ ) );
