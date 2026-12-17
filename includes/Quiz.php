@@ -284,13 +284,14 @@ class Quiz {
 		);
 
 		$output = '';
+		$buffer = '';
 		$questionPattern = '`(.*?[^|\}])\}[ \t]*(\n(.*)|$)`s';
 		$this->numberQuestions = count( $unparsedQuestions );
 		$numDisplay = $this->numberQuestions > 1;
 		foreach ( $unparsedQuestions as $unparsedQuestion ) {
 			// If this "unparsedQuestion" is not a full question,
 			// we put the text into a buffer to add it at the beginning of the next question.
-			if ( !empty( $buffer ) ) {
+			if ( $buffer !== '' ) {
 				$unparsedQuestion = $buffer . "\n\n" . '{' . $unparsedQuestion;
 			}
 
